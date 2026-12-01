@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Daftar - CourtBook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="login.html"><img src="assets/logo.svg" alt="">CourtBook</a>
+      <div class="topbar-right">
+        <span class="hint">Sudah punya akun?</span>
+        <a href="login.html" class="link-btn">Masuk</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="reg-grid">
+      <aside class="card reg-aside">
+        <img src="assets/court.svg" alt="Ilustrasi lapangan olahraga">
+        <h2>Daftar Akun CourtBook</h2>
+        <ul>
+          <li>Cek jadwal lapangan real-time</li>
+          <li>Validasi anti-bentrok otomatis</li>
+          <li>Rincian tarif langsung terlihat</li>
+        </ul>
+        <div class="foot">Jam Operasional: 07.00 – 22.00 WIB</div>
+      </aside>
+
+      <section class="card reg-form" aria-labelledby="judul">
+        <h1 id="judul">Pendaftaran Akun Baru</h1>
+        <div id="notice" class="alert" hidden role="alert"></div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="nama">Nama Lengkap <span class="req">*</span></label>
+            <input class="input" id="nama" name="nama" autocomplete="name" placeholder="Contoh: Dimas Pratama">
+            <span class="error-text"></span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="no_hp">Nomor HP / WhatsApp <span class="req">*</span></label>
+              <input class="input" id="no_hp" name="no_hp" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx">
+              <span class="error-text"></span>
+            </div>
+            <div class="field">
+              <label for="peran">Daftar Sebagai <span class="req">*</span></label>
+              <select class="select" id="peran" name="peran">
+                <option value="Pelanggan">Pelanggan</option>
+                <option value="Admin GOR">Admin GOR</option>
+              </select>
+              <span class="error-text"></span>
+            </div>
+          </div>
+
+          <div class="field" id="kode-field" hidden>
+            <label for="kode_admin">Kode Admin GOR <span class="req">*</span></label>
+            <input class="input" id="kode_admin" name="kode_admin" autocomplete="off" placeholder="Kode dari pengelola GOR">
+            <span class="error-text"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Alamat Email <span class="req">*</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+            <span class="error-text"></span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="password">Kata Sandi <span class="req">*</span></label>
+              <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+              <span class="error-text"></span>
+            </div>
+            <div class="field">
+              <label for="konfirmasi_password">Konfirmasi Kata Sandi <span class="req">*</span></label>
+              <input class="input" id="konfirmasi_password" name="konfirmasi_password" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi">
+              <span class="error-text"></span>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 8px">
+            <label class="check" style="margin: 0"><input type="checkbox" name="setuju" id="setuju"> Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Pembatalan.</label>
+            <span class="error-text"></span>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="submit" type="submit">Daftar Akun</button>
+        </form>
+
+        <p class="auth-foot">Sudah memiliki akun? <a href="login.html">Masuk di sini</a></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

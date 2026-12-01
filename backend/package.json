@@ -1,0 +1,18 @@
+{
+  "name": "courtbook-backend",
+  "version": "0.1.0",
+  "description": "Back-end CourtBook - sistem reservasi lapangan olahraga (Tugas 11, Komputasi Awan)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

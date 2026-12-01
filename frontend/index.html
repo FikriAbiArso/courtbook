@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>CourtBook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Halaman pembuka: arahkan ke dashboard kalau sudah login, kalau belum ke login.
+    var s = localStorage.getItem('courtbook.session') || sessionStorage.getItem('courtbook.session');
+    location.replace(s ? 'dashboard.html' : 'login.html');
+  </script>
+</head>
+<body></body>
+</html>

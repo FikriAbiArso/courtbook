@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - CourtBook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="dashboard.html"><img src="assets/logo.svg" alt="">CourtBook</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#top" aria-current="page">Dashboard</a>
+        <a href="#lapangan">Lapangan</a>
+        <a href="#reservasi">Reservasi</a>
+        <a href="#" id="nav-pelanggan" aria-disabled="true" title="Segera hadir" hidden>Pelanggan</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div>
+            <div class="name" id="user-name"></div>
+            <div class="role" id="user-role"></div>
+          </div>
+        </div>
+        <button class="link-btn" id="logout" type="button">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Dashboard Ringkasan</h1>
+          <div class="meta" id="meta"></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn" id="btn-kelola" type="button" hidden>Kelola Lapangan</button>
+          <button class="btn btn-primary" id="btn-booking" type="button">+ Buat Reservasi</button>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Ringkasan">
+        <div class="card stat">
+          <div class="label">Total Lapangan</div>
+          <div class="value" id="s-total">–</div>
+          <div class="sub" id="s-total-sub">&nbsp;</div>
+        </div>
+        <div class="card stat">
+          <div class="label" id="s-hari-label">Reservasi Hari Ini</div>
+          <div class="value" id="s-hari">–</div>
+          <div class="sub" id="s-hari-sub">&nbsp;</div>
+        </div>
+        <div class="card stat accent">
+          <div class="label">Menunggu Konfirmasi</div>
+          <div class="value" id="s-wait">–</div>
+          <div class="sub" id="s-wait-sub">&nbsp;</div>
+        </div>
+      </section>
+
+      <section class="card panel" id="reservasi" aria-labelledby="h-res">
+        <div class="panel-head">
+          <h2 id="h-res">Jadwal &amp; Reservasi Aktif / Mendatang</h2>
+          <div class="filters">
+            <input class="input" type="search" id="f-q" placeholder="Cari nama pelanggan..." aria-label="Cari nama pelanggan">
+            <input class="input" type="date" id="f-tanggal" aria-label="Filter tanggal">
+            <select class="select" id="f-status" aria-label="Filter status">
+              <option value="">Status: Semua</option>
+              <option>Menunggu Konfirmasi</option>
+              <option>Dikonfirmasi</option>
+              <option>Berlangsung</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pelanggan</th><th>Lapangan</th><th>Tanggal &amp; Jam</th><th class="num">Total</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tb-booking"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><span id="info-booking"></span><div class="pager" id="pager-booking"></div></div>
+      </section>
+
+      <section class="card panel" id="lapangan" aria-labelledby="h-lap">
+        <div class="panel-head">
+          <h2 id="h-lap">Ringkasan Status Lapangan</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama Lapangan</th><th>Jenis Olahraga</th><th class="num">Tarif per Jam</th><th>Status Lapangan</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tb-court"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><span id="info-court"></span><div class="pager" id="pager-court"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
